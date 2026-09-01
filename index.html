@@ -185,6 +185,170 @@ body.js .stag > *:nth-child(6){transition-delay:.56s}
 .railchip.on{transform:translate(-50%,0)}
 .railchip b{color:var(--lime)}
 
+/* ============ AMBIENT HERO FIELD ============ */
+.field{
+  position:absolute;inset:-40px 0 0;overflow:hidden;pointer-events:none;z-index:0;
+}
+.blob{
+  position:absolute;border-radius:50%;filter:blur(44px);opacity:.62;
+  animation:drift 18s ease-in-out infinite alternate;
+}
+.blob.b1{width:280px;height:280px;background:#AFC8FF;top:-40px;left:-90px}
+.blob.b2{width:230px;height:230px;background:#D3EA9E;top:90px;right:-90px;animation-delay:-6s;animation-duration:22s}
+.blob.b3{width:210px;height:210px;background:#C2D8FF;top:330px;left:-80px;animation-delay:-11s;animation-duration:26s}
+@keyframes drift{
+  from{transform:translate3d(0,0,0) scale(1)}
+  to{transform:translate3d(26px,-22px,0) scale(1.14)}
+}
+.ghostword{
+  position:absolute;font-family:var(--ff-de);font-size:13px;font-weight:500;
+  color:var(--blue);opacity:.17;white-space:nowrap;
+  animation:float 13s ease-in-out infinite alternate;
+}
+@keyframes float{
+  from{transform:translate3d(0,0,0) rotate(-2deg)}
+  to{transform:translate3d(0,-16px,0) rotate(2deg)}
+}
+.hero{position:relative}
+.hero > *:not(.field){position:relative;z-index:1}
+.field{z-index:0}
+
+/* headline word stagger + highlight sweep */
+.hw{display:inline-block;opacity:0;transform:translateY(18px) rotate(1.5deg)}
+body.lit .hw{
+  animation:hwin .62s cubic-bezier(.2,.8,.3,1) forwards;
+}
+@keyframes hwin{to{opacity:1;transform:none}}
+.hl{position:relative;display:inline-block}
+.hl::before{
+  content:"";position:absolute;left:-3px;right:-3px;top:8%;bottom:10%;
+  background:var(--blue-soft);border-radius:5px;z-index:-1;
+  transform:scaleX(0);transform-origin:left center;
+}
+body.lit .hl::before{animation:sweep .7s cubic-bezier(.4,0,.2,1) .85s forwards}
+@keyframes sweep{to{transform:scaleX(1)}}
+
+/* scroll cue */
+.cue{
+  display:block;margin:26px auto 0;width:24px;height:24px;opacity:.4;
+  animation:bob 2.2s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+/* ============ MARQUEE ============ */
+.marq{
+  overflow:hidden;position:relative;padding:6px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+}
+.marq + .marq{margin-top:9px}
+.marqrow{display:flex;width:max-content;gap:9px;animation:slide 44s linear infinite}
+.marqrow.rev{animation-direction:reverse;animation-duration:52s}
+.marq:hover .marqrow{animation-play-state:paused}
+@keyframes slide{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.mv{
+  flex:0 0 auto;font-family:var(--ff-de);font-size:13px;
+  background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:9px 13px;color:var(--muted);white-space:nowrap;
+  text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:1.5px;
+}
+
+/* ============ DRAWN SVG MARKS ============ */
+.tick,.cross{width:15px;height:15px;fill:none;stroke-width:2.6;stroke-linecap:round;stroke:currentColor}
+.tick path,.cross path{stroke-dasharray:34;stroke-dashoffset:34;animation:draw .42s cubic-bezier(.4,0,.2,1) forwards}
+.cross path:nth-child(2){animation-delay:.14s}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* ============ MARCHING CONNECTOR ============ */
+.mflow{position:relative}
+.mflow svg{width:16px;height:26px;overflow:visible}
+.mflow path{
+  fill:none;stroke:var(--muted-2);stroke-width:2;stroke-linecap:round;
+  stroke-dasharray:4 5;animation:march 1s linear infinite;
+}
+@keyframes march{to{stroke-dashoffset:-18}}
+
+/* ============ RINGS ============ */
+.ringwrap{position:relative;width:112px;height:112px;margin:0 auto 12px}
+.ringwrap .ring{position:absolute;inset:8px;margin:0}
+.ringwrap svg{position:absolute;inset:0;width:112px;height:112px;transform:rotate(-90deg)}
+.ringwrap circle{fill:none;stroke-width:3;stroke-linecap:round}
+.ringwrap .trk{stroke:var(--wash-2)}
+.ringwrap .arc{
+  stroke:var(--blue);stroke-dasharray:333;stroke-dashoffset:333;
+  transition:stroke-dashoffset 1.1s cubic-bezier(.3,.9,.3,1);
+}
+.circ:nth-child(2) .ringwrap .arc{stroke:var(--lime)}
+.in .ringwrap .arc{stroke-dashoffset:60}
+
+/* ============ MICRO-INTERACTIONS ============ */
+.fcard,.stat,.tier,.q{transition:transform .28s cubic-bezier(.2,.7,.3,1), box-shadow .28s ease}
+.fcard:hover,.stat:hover,.q:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(24,38,79,.13)}
+.fcard .ic{transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.fcard:hover .ic{transform:rotate(-8deg) scale(1.08)}
+.vb,.tab,.rt,.qb{transition:transform .18s cubic-bezier(.3,1.5,.5,1), background .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease}
+.vb:active,.tab:active,.rt:active,.qb:active{transform:scale(.94)}
+.chip,.pill{transition:transform .25s cubic-bezier(.2,.7,.3,1)}
+.pill:hover{transform:translateY(-3px)}
+
+/* button gleam */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{
+  content:"";position:absolute;top:-60%;bottom:-60%;width:46px;left:-90px;z-index:-1;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);
+  transform:skewX(-18deg);
+}
+.btn:hover::after{animation:gleam .85s ease-out}
+.btn.shine::after{animation:gleam 1.1s ease-out}
+@keyframes gleam{from{left:-90px}to{left:118%}}
+
+/* badge attention */
+.badge{animation:nudge 3.4s ease-in-out infinite}
+@keyframes nudge{0%,88%,100%{transform:none}92%{transform:translateY(-3px) rotate(-3deg)}96%{transform:translateY(-1px) rotate(2deg)}}
+
+/* sticky entrance pulse */
+.sticky.on .btn{animation:pulse 1.6s ease-out 1}
+@keyframes pulse{
+  0%{box-shadow:var(--shadow-btn), inset 0 -3px 0 rgba(0,0,0,.14), 0 0 0 0 rgba(47,107,243,.5)}
+  70%{box-shadow:var(--shadow-btn), inset 0 -3px 0 rgba(0,0,0,.14), 0 0 0 16px rgba(47,107,243,0)}
+  100%{box-shadow:var(--shadow-btn), inset 0 -3px 0 rgba(0,0,0,.14), 0 0 0 0 rgba(47,107,243,0)}
+}
+
+/* rail glow */
+.rail i{box-shadow:0 0 12px rgba(47,107,243,.65)}
+
+/* price */
+.price .now{transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.price:hover .now{transform:scale(1.04)}
+.price .old{position:relative;text-decoration:none}
+.price .old::after{
+  content:"";position:absolute;left:-4px;right:-4px;top:52%;height:2px;background:currentColor;
+  transform:scaleX(0);transform-origin:left center;
+}
+.in .price .old::after{transition:transform .5s cubic-bezier(.4,0,.2,1) .5s;transform:scaleX(1)}
+
+/* quiz score ring */
+.scorering{position:relative;width:150px;height:150px;margin:0 auto}
+.scorering svg{position:absolute;inset:0;width:150px;height:150px;transform:rotate(-90deg)}
+.scorering circle{fill:none;stroke-width:8;stroke-linecap:round}
+.scorering .trk{stroke:var(--wash-2)}
+.scorering .arc{stroke:var(--blue);stroke-dasharray:408;stroke-dashoffset:408;transition:stroke-dashoffset 1.2s cubic-bezier(.3,.9,.3,1) .15s}
+.scorering .lbl{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-size:38px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;
+}
+
+/* quiz verb swap */
+.qverb{animation:qin .4s cubic-bezier(.2,.8,.3,1)}
+@keyframes qin{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion: reduce){
+  .blob,.ghostword,.cue,.marqrow,.badge,.mflow path{animation:none !important}
+  .hw{opacity:1;transform:none}
+  .hl::before{transform:scaleX(1)}
+  .field{display:none}
+}
+
 /* ============ HERO CYCLER ============ */
 .cycler{min-height:106px;position:relative}
 .cyc{
@@ -323,7 +487,7 @@ body.js .stag > *:nth-child(6){transition-delay:.56s}
   font-size:clamp(29px,8.6vw,44px);font-weight:800;line-height:1.08;
   margin:20px 0 0;text-transform:uppercase;letter-spacing:-.02em;
 }
-.hero h1 span{color:var(--blue)}
+.hero h1 .hl{color:var(--blue)}
 .hero .lead{margin:16px auto 0;max-width:31ch;color:var(--muted);font-size:15px}
 .pillrow{display:flex;gap:8px;margin:20px 0 20px;justify-content:center;flex-wrap:wrap}
 .pill{
@@ -585,6 +749,22 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
   .sticky-pad{display:none}
   .cta-wide{max-width:420px;margin-left:auto;margin-right:auto}
 }
+
+/* ============ LATE OVERRIDES ============
+   These must sit after the base component rules above, which would
+   otherwise win on equal specificity by source order. */
+.circ .ringwrap{width:112px;height:112px;margin:0 auto 12px;position:relative}
+.circ .ringwrap .ring{position:absolute;inset:8px;width:auto;height:auto;margin:0}
+.circ .ringwrap svg{position:absolute;inset:0;width:112px;height:112px;transform:rotate(-90deg)}
+.rv.in .ringwrap .arc{stroke-dashoffset:60}
+
+.price .old{text-decoration:none;position:relative;display:inline-block}
+.rv.in .price .old::after{transform:scaleX(1);transition:transform .5s cubic-bezier(.4,0,.2,1) .5s}
+
+@media (prefers-reduced-motion: reduce){
+  .rv.in .ringwrap .arc{transition:none}
+  .rv.in .price .old::after{transition:none}
+}
 </style>
 
 <div class="rail" id="rail"><i></i></div>
@@ -595,8 +775,16 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
 <!-- ══════════════════ HERO ══════════════════ -->
 <div class="wrap">
   <header class="hero">
+    <div class="field" aria-hidden="true">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <span class="ghostword" style="top:64px;left:6%">wird repariert</span>
+      <span class="ghostword" style="top:150px;right:4%;animation-delay:-3s">worden</span>
+      <span class="ghostword" style="top:268px;left:2%;animation-delay:-6s">von + Dativ</span>
+      <span class="ghostword" style="top:372px;right:8%;animation-delay:-9s">Partizip II</span>
+      <span class="ghostword" style="top:470px;left:10%;animation-delay:-4.5s">es gibt</span>
+    </div>
     <span class="chip"><span class="dot"></span> Немецкая грамматика · Passiv</span>
-    <h1>Ты говоришь <span>«машина едется»</span> и даже не слышишь этого</h1>
+    <h1 id="hl">Ты говоришь <span class="hl">«машина едется»</span> и даже не слышишь этого</h1>
     <p class="lead">Только по-немецки. Десять групп глаголов, с которыми Passiv не образуется никогда — а русский подсказывает, что можно.</p>
 
     <div class="pillrow">
@@ -613,6 +801,11 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
         По-русски — нормально. По-немецки — ошибка, за которую снимают балл.
       </p>
     </div>
+
+    <svg class="cue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M6 9l6 6 6-6"/>
+    </svg>
   </header>
 </div>
 
@@ -658,7 +851,7 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
         </div>
       </div>
 
-      <div class="mflow" data-flow>↓</div>
+      <div class="mflow" data-flow><svg viewBox="0 0 16 26" aria-hidden="true"><path d="M8 1v18"/><path d="M3.5 15L8 20l4.5-5"/></svg></div>
 
       <div class="mrow">
         <span class="mlabel">Passiv</span>
@@ -752,6 +945,18 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
       <button class="stepbtn" id="eprev">← Назад</button>
       <button class="stepbtn primary" id="enext">Дальше →</button>
     </div>
+  </div>
+</div>
+
+<!-- ══════════════════ ЛЕНТА ══════════════════ -->
+<div class="wrap sec">
+  <div class="rv">
+    <p style="text-align:center;font-size:11px;font-weight:700;letter-spacing:.15em;
+              text-transform:uppercase;color:var(--muted-2);margin-bottom:14px">
+      Ни один из них не даёт Passiv
+    </p>
+    <div class="marq"><div class="marqrow" id="marq1"></div></div>
+    <div class="marq"><div class="marqrow rev" id="marq2"></div></div>
   </div>
 </div>
 
@@ -958,15 +1163,15 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
     <h2 class="h2"><b>Что меняется,</b> когда есть система</h2>
     <div class="circles stag">
       <div class="circ">
-        <div class="ring">1</div>
+        <div class="ringwrap"><svg viewBox="0 0 112 112" aria-hidden="true"><circle class="trk" cx="56" cy="56" r="53"/><circle class="arc" cx="56" cy="56" r="53"/></svg><div class="ring">1</div></div>
         <p><b>Появляется порядок.</b> Одна вкладка вместо четырнадцати, и понятно, что делать сегодня.</p>
       </div>
       <div class="circ">
-        <div class="ring">2</div>
+        <div class="ringwrap"><svg viewBox="0 0 112 112" aria-hidden="true"><circle class="trk" cx="56" cy="56" r="53"/><circle class="arc" cx="56" cy="56" r="53"/></svg><div class="ring">2</div></div>
         <p><b>Правила переходят в речь.</b> Потому что каждое встречается в тексте, диалоге и упражнении, а не один раз в тетради.</p>
       </div>
       <div class="circ">
-        <div class="ring">3</div>
+        <div class="ringwrap"><svg viewBox="0 0 112 112" aria-hidden="true"><circle class="trk" cx="56" cy="56" r="53"/><circle class="arc" cx="56" cy="56" r="53"/></svg><div class="ring">3</div></div>
         <p><b>Экзамен перестаёт пугать.</b> Формат разобран заранее, лексика собрана по темам, которые реально встречаются.</p>
       </div>
     </div>
@@ -1065,6 +1270,8 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
 (function(){
   "use strict";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var TICK = '<svg class="tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var CROSS = '<svg class="cross" viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>';
 
   /* ---------- visibility engine ----------
      One rAF-throttled sweep drives every reveal and every auto-playing
@@ -1360,6 +1567,7 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
   function renderQ(){
     var q = Q[qi];
     qverb.textContent = q.de; qru.textContent = q.ru;
+    qverb.style.animation = "none"; void qverb.offsetWidth; qverb.style.animation = "";
     qcount.textContent = "Вопрос " + (qi+1) + " из " + Q.length;
     qscore.textContent = qScore + " / " + Q.length;
     qbar.style.width = (qi / Q.length * 100) + "%";
@@ -1387,9 +1595,19 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
                 : qScore >= 5 ? "Нормально. Но пара групп ещё проскакивает мимо."
                 : "Пока мимо. Пролистай карточки выше ещё раз — там всё есть.";
     qstage.innerHTML =
-      '<div class="qdone"><div class="big">' + qScore + ' / ' + Q.length + '</div>' +
-      '<p style="font-size:14.5px;color:var(--ink-2);max-width:30ch;margin:10px auto 0;line-height:1.5">' + verdict + '</p>' +
+      '<div class="qdone"><div class="scorering">' +
+        '<svg viewBox="0 0 150 150" aria-hidden="true">' +
+          '<circle class="trk" cx="75" cy="75" r="65"/>' +
+          '<circle class="arc" cx="75" cy="75" r="65"/></svg>' +
+        '<div class="lbl">' + qScore + '<span style="font-size:20px;color:var(--muted-2)">/' + Q.length + '</span></div>' +
+      '</div>' +
+      '<p style="font-size:14.5px;color:var(--ink-2);max-width:30ch;margin:14px auto 0;line-height:1.5">' + verdict + '</p>' +
       '<button class="stepbtn" id="qagain" style="margin-top:20px;max-width:220px;margin-left:auto;margin-right:auto">Пройти заново</button></div>';
+    var arc = qstage.querySelector(".arc");
+    requestAnimationFrame(function(){
+      arc.style.strokeDashoffset = 408 * (1 - qScore / Q.length);
+    });
+    setTimeout(function(){ arc.style.strokeDashoffset = 408 * (1 - qScore / Q.length); }, 120);
     qcount.textContent = "Готово";
     document.getElementById("qagain").addEventListener("click", function(){
       qi = 0; qScore = 0;
@@ -1605,7 +1823,7 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
         detTimers.push(setTimeout(function(){
           el.classList.remove("live");
           el.classList.add("settled", g[0] ? "pass" : "fail");
-          el.querySelector(".gnum").textContent = g[0] ? "✓" : "✕";
+          el.querySelector(".gnum").innerHTML = g[0] ? TICK : CROSS;
           var h = el.offsetTop + el.offsetHeight - 24;
           gLink.style.height = Math.max(0, h) + "px";
           gLink.style.background = g[0] ? "var(--lime)" : "var(--red)";
@@ -1616,7 +1834,7 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
     var last = stopped > -1 ? stopped : d.gates.length - 1;
     detTimers.push(setTimeout(function(){
       gVerd.className = "gverdict on " + (d.ok ? "ok" : "no");
-      gVerd.querySelector(".gvicon").textContent = d.ok ? "✓" : "✕";
+      gVerd.querySelector(".gvicon").innerHTML = d.ok ? TICK : CROSS;
       gVerd.querySelector(".gvtxt").innerHTML =
         "<b>" + (d.ok ? "Passiv возможен" : "Passiv невозможен") + "</b>" +
         (d.ok ? "" : d.why + " ") +
@@ -1685,7 +1903,82 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
     }, 2400);
   }, .45);
 
-  /* ---------- 10. PROGRESS RAIL ---------- */
+  /* ---------- 10. HEADLINE STAGGER ---------- */
+  (function(){
+    var h1 = document.getElementById("hl");
+    if(!h1) return;
+    var out = [], idx = 0;
+    Array.prototype.slice.call(h1.childNodes).forEach(function(node){
+      if(node.nodeType === 3){
+        node.textContent.split(/(\s+)/).forEach(function(t){
+          if(!t.trim()){ out.push(document.createTextNode(t)); return; }
+          var w = document.createElement("span");
+          w.className = "hw"; w.textContent = t;
+          w.style.animationDelay = (idx++ * 55) + "ms";
+          out.push(w);
+        });
+      } else {
+        var w = document.createElement("span");
+        w.className = "hw";
+        w.style.animationDelay = (idx++ * 55) + "ms";
+        w.appendChild(node.cloneNode(true));
+        out.push(w);
+      }
+    });
+    h1.innerHTML = "";
+    out.forEach(function(n){ h1.appendChild(n); });
+    requestAnimationFrame(function(){ document.body.classList.add("lit"); });
+    setTimeout(function(){ document.body.classList.add("lit"); }, 300);
+  })();
+
+  /* ---------- 11. MARQUEE ---------- */
+  (function(){
+    var A = ["haben","besitzen","bekommen","kriegen","es gibt","ärgern","freuen",
+             "jucken","hungern","wachsen","aufstehen","aufwachen"],
+        B = ["einschlafen","erwachen","entstehen","sterben","wohnen","sein","dauern",
+             "leben","schlafen","kosten","enthalten","umfassen","wiegen","wissen",
+             "kennen","erfahren","kennenlernen","regnen","schneien","hageln","dunkeln"];
+    function fill(el, list){
+      if(!el) return;
+      /* duplicated once so the -50% translate loops seamlessly */
+      list.concat(list).forEach(function(v){
+        var s = document.createElement("span");
+        s.className = "mv"; s.textContent = v;
+        el.appendChild(s);
+      });
+    }
+    fill(document.getElementById("marq1"), A);
+    fill(document.getElementById("marq2"), B);
+  })();
+
+  /* ---------- 12. DRAWN MARKS + GLEAM ---------- */
+  /* one gleam across each CTA the first time it comes into view */
+  document.querySelectorAll(".btn").forEach(function(b){
+    onVisible(b, function(el){
+      if(reduce) return;
+      setTimeout(function(){
+        el.classList.add("shine");
+        setTimeout(function(){ el.classList.remove("shine"); }, 1300);
+      }, 260);
+    }, .6);
+  });
+
+  /* ---------- 13. PRICE COUNT-UP ---------- */
+  onVisible(document.querySelector(".price .now"), function(el){
+    if(reduce){ el.textContent = "30 €"; return; }
+    var t0 = null, done = false;
+    function tick(ts){
+      if(done) return;
+      if(!t0) t0 = ts;
+      var p = Math.min((ts - t0) / 900, 1);
+      el.textContent = Math.round(30 * (1 - Math.pow(1 - p, 3))) + " €";
+      if(p < 1) requestAnimationFrame(tick); else done = true;
+    }
+    requestAnimationFrame(tick);
+    setTimeout(function(){ if(!done){ done = true; el.textContent = "30 €"; } }, 1300);
+  }, .5);
+
+  /* ---------- 14. PROGRESS RAIL ---------- */
   var railFill = document.querySelector("#rail i"),
       railChip = document.getElementById("railchip"),
       steps = Array.prototype.slice.call(document.querySelectorAll("[data-step]")),
