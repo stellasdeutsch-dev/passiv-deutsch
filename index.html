@@ -1532,7 +1532,10 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
         t.classList.toggle("done", !!seen[i]);
       });
       var at = tabsEl.children[eIdx];
-      if(at) at.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"nearest", inline:"center"});
+      if(at){
+        var a = at.getBoundingClientRect(), r = tabsEl.getBoundingClientRect();
+        tabsEl.scrollBy({left: a.left + a.width/2 - r.left - r.width/2, behavior: reduce ? "auto" : "smooth"});
+      }
     }, 200);
   }
   tabsEl.addEventListener("click", function(e){

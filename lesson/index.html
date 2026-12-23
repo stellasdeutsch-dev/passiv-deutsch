@@ -1220,8 +1220,6 @@ b,strong{font-weight:700}
         t.classList.toggle("on", i===eIdx);
         t.classList.toggle("done", !!seen[i]);
       });
-      var at = tabsEl.children[eIdx];
-      if(at) at.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"nearest", inline:"center"});
     }, 200);
   }
   tabsEl.addEventListener("click", function(e){
