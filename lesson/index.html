@@ -656,11 +656,82 @@ b,strong{font-weight:700}
 <div class="rail" id="rail"><i></i></div>
 <div class="railchip" id="railchip">Шаг <b>1</b> из 7 · Разбор Passiv</div>
 
+<style data-polish>
+/* --- sizes and contrast, phone first --- */
+:root{--conc:url(../media/tx-concrete.webp);--paper:url(../media/tx-paper.webp);--fs-xs:14px;--fs-sm:16px;--fs-base:16.5px;--fs-md:17px;--shadow-card:0 1px 0 #d5dbe8,0 14px 20px -14px rgba(24,38,79,.32);--muted:#565b68;--muted-2:#565b68}
+.railchip:not(.on){visibility:hidden}.railchip{transition:transform .35s cubic-bezier(.2,.7,.3,1),visibility .35s;box-shadow:0 4px 0 #0c0d10}
+.eyebrow,.lbl,.mlabel,.kicker,.tname,.repname,.qcount{letter-spacing:.06em!important}
+.stepbtn{min-height:52px;font-size:16px}.stepbtn.primary{box-shadow:0 3px 0 #1c46ab}.stepbtn.primary:active{transform:translateY(2px);box-shadow:0 1px 0 #1c46ab}.stepbtn:active{transform:scale(.98)}
+.vb,.rt{min-height:48px;font-size:16px}
+.tab{width:auto;height:48px;font-size:16px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr)}
+.qb{min-height:56px;padding:12px 8px}
+.v{font-size:15px}
+.wrong .de{font-size:16px}
+.mark{width:22px;height:22px}
+.cue{animation:none}
+.sec{margin:26px auto}
+@media (min-width:760px){.sec{margin:40px auto}.tabs{grid-template-columns:repeat(10,1fr);max-width:820px;margin-inline:auto}.hero h1{max-width:22ch;margin-inline:auto}}
+@media (hover:hover){.plate:hover,.machine:hover,.tester:hover,.tense:hover,.exc:hover,.det:hover,.rep:hover,.quiz:hover,.card:hover{box-shadow:0 1px 0 #d5dbe8,0 20px 26px -16px rgba(24,38,79,.4)}}
+
+/* --- workshop: concrete floor, paper forms, screwed plates --- */
+body{background:linear-gradient(rgba(247,248,251,.62),rgba(247,248,251,.62)),var(--conc) 0 0/256px,#F7F8FB}
+.block:not(.block--white){background:linear-gradient(rgba(230,235,245,.45),rgba(230,235,245,.45)),var(--conc) 0 0/256px,#E6EBF5;box-shadow:inset 0 0 0 1px #dde3ee}
+.plate,.exc,.card,.quiz{background-image:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)),var(--paper);background-size:256px}
+.machine,.tense,.det,.rep,.tester{--sc:radial-gradient(circle at 50% 50%,#8e98ad 0 1px,transparent 1.5px),linear-gradient(45deg,transparent 44%,#77819a 44% 56%,transparent 56%),radial-gradient(circle,#cfd6e4 0 5px,#aab4c9 5.4px 6px,transparent 6.4px);position:relative}
+.machine::before,.machine::after,.tense::before,.tense::after,.det::before,.det::after,.rep::before,.rep::after{content:"";position:absolute;left:12px;right:12px;height:13px;pointer-events:none;background:linear-gradient(45deg,transparent 43%,#77819a 43% 57%,transparent 57%) 0 0/13px 13px no-repeat,radial-gradient(circle,#d6dcea 0 5px,#aab4c9 5.4px 6px,transparent 6.4px) 0 0/13px 13px no-repeat,linear-gradient(-45deg,transparent 43%,#77819a 43% 57%,transparent 57%) 100% 0/13px 13px no-repeat,radial-gradient(circle,#d6dcea 0 5px,#aab4c9 5.4px 6px,transparent 6.4px) 100% 0/13px 13px no-repeat}
+.machine::before,.tense::before,.det::before,.rep::before{top:11px}.machine::after,.tense::after,.det::after,.rep::after{bottom:11px}
+.machine,.tense,.det,.rep{padding-top:36px;padding-bottom:34px}
+.plate{position:relative;padding-top:30px}
+.plate::before{content:"";position:absolute;left:50%;top:-13px;width:118px;height:30px;margin-left:-59px;background:rgba(155,213,58,.75);rotate:-2deg;clip-path:polygon(0 0,3% 12%,0 25%,3% 38%,0 50%,3% 62%,0 75%,3% 88%,0 100%,100% 100%,97% 88%,100% 75%,97% 62%,100% 50%,97% 38%,100% 25%,97% 12%,100% 0)}
+
+/* --- first screen --- */
+.hero{padding-top:0}
+.hero .field{display:none}
+.garage{position:relative;height:clamp(170px,27svh,250px);margin:0 calc(50% - 50vw) 16px;overflow:hidden;background:#dfe8fb}
+.garage>img{position:absolute;left:0;top:-4%;width:100%;height:118%;object-fit:cover;object-position:30% 0}
+.garage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;background:repeating-linear-gradient(-45deg,#22242A 0 14px,#9BD53A 14px 28px) 0 0/100% 7px no-repeat,var(--conc) 0 0/256px,#c8d0df}
+.garage .gcar{position:absolute;left:50%;bottom:10px;width:min(56vw,230px);margin-left:calc(min(56vw,230px)/-2);z-index:2}
+.gcar svg{display:block;width:100%;overflow:visible}
+.hero h1{margin-top:12px;font-size:clamp(29px,8.1vw,56px)}
+.hero .lead{max-width:36ch;margin-top:10px}
+.pillrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 34px}
+.pill{padding:10px 6px;line-height:1.3}.pill i{display:block}
+@media (min-width:760px){.garage{height:340px;margin-bottom:26px}.garage .gcar{width:320px;margin-left:-160px}.pillrow{max-width:520px;margin-inline:auto}}
+
+/* --- the car goes up to the subject's place, the doer walks away --- */
+.lift{display:block;width:100%;max-width:560px;margin:0 auto 12px;overflow:hidden;cursor:pointer;border-radius:14px}
+.lift text{font-family:var(--ff-de);font-size:12.500px;font-weight:700}
+.lift .bg{fill:#EAF0FE}
+.cog{display:block;width:150px;height:150px;margin:0 auto 6px}
+@media (min-width:760px){.cog{width:190px;height:190px}}
+
+/* --- dead verbs hang on a pegboard --- */
+.peg{position:relative;padding:26px 12px 30px;border-radius:26px;background:radial-gradient(circle,#93a3c4 0 2.4px,transparent 2.9px) 0 0/22px 22px,var(--conc) 0 0/256px,#CBD6EC;box-shadow:inset 0 0 0 6px #aebcd9,inset 0 9px 0 6px rgba(24,38,79,.08)}
+.peg>p{color:#22242A!important;font-size:16px!important}
+.peg .marq{padding:0;margin-top:10px}.peg .marqrow{gap:18px 10px}
+.peg .mv{position:relative;background:var(--paper) 0 0/256px,#fffdf6;border:0;border-radius:4px;font-size:15px;padding:12px 11px 9px 22px;color:#3d424e;box-shadow:0 5px 5px -3px rgba(24,38,79,.4);transform-origin:11px 9px;text-decoration-thickness:2px;text-decoration-color:#c82e17}
+.peg .mv::before{content:"";position:absolute;left:6px;top:50%;width:9px;height:9px;margin-top:-5px;border-radius:50%;background:#77819a;box-shadow:inset 0 0 0 2px #cfd6e4,0 2px 0 rgba(24,38,79,.35)}
+.peg .mv:nth-child(3n){rotate:1.6deg}.peg .mv:nth-child(3n+1){rotate:-1.4deg}
+@media (min-width:760px){.peg{padding:36px 40px 42px}}
+
+.dots li::before{border-radius:50%;background:linear-gradient(45deg,transparent 40%,#4d6e16 40% 60%,transparent 60%),var(--lime);border:0;width:15px;height:15px;top:5px}
+@media (prefers-reduced-motion:no-preference){
+  .qb.ok{animation:okk .42s cubic-bezier(.22,1,.36,1)}.qb.bad{animation:noo .36s ease}
+}
+@keyframes okk{0%{transform:scale(.95)}50%{transform:scale(1.04)}100%{transform:none}}
+@keyframes noo{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (max-width:759px){.mnote{min-height:152px}.tnote{min-height:128px}.repwhen{min-height:128px}#machine .mrow{min-height:118px;align-content:start}}
+p,li,.sub,.lead,.mnote,.tnote,.repwhen,.qfb,.why,.russ{hyphens:manual!important;-webkit-hyphens:manual!important}
+@media (max-width:759px){.gate{min-height:98px}}
+</style>
+<script defer src="../assets/gsap-bundle.min.js"></script>
 </head>
 <body>
 <!-- ══════════════════ HERO ══════════════════ -->
 <div class="wrap">
   <header class="hero">
+    <div class="garage" aria-hidden="true"><img src="../media/werkstatt.webp" width="900" height="560" alt="" decoding="async"><div class="gcar"><svg viewBox="0 0 156 72"><path d="M6 54V41c0-5 4-8 9-9l23-4 17-17c3-3 6-4 10-4h36c5 0 9 2 12 6l13 16 15 3c6 1 9 5 9 10v12z" fill="#2F6BF3"></path><path d="M50 27l12-12c1-2 3-2 5-2h12v14zM85 13h15c3 0 5 1 7 3l9 11H85z" fill="#EAF0FE"></path><path d="M6 45h144v9H6z" fill="#2457D0"></path><path class="lamp" d="M141 35h8c1 2 1 4 1 6h-9z" fill="#9BD53A"></path><path d="M6 36h6v6H6z" fill="#E8503A"></path><path d="M82 31v18" stroke="#1c46ab" stroke-width="2"></path><path d="M88 35h9" stroke="#EAF0FE" stroke-width="2.500" stroke-linecap="round"></path><g><rect x="50" y="45" width="38" height="11" rx="2" fill="#fff" stroke="#22242A" stroke-width="1.200"></rect><text x="69" y="53.600" text-anchor="middle" font-family="monospace" font-size="8" font-weight="700" fill="#22242A">PASSIV</text></g><g class="wh"><circle cx="38" cy="58" r="13" fill="#22242A"></circle><circle cx="38" cy="58" r="6.500" fill="#cfd6e4"></circle><path d="M38 52v12M32 58h12" stroke="#77819a" stroke-width="2"></path></g><g class="wh"><circle cx="122" cy="58" r="13" fill="#22242A"></circle><circle cx="122" cy="58" r="6.500" fill="#cfd6e4"></circle><path d="M122 52v12M116 58h12" stroke="#77819a" stroke-width="2"></path></g></svg></div></div>
     <div class="field" aria-hidden="true">
       <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
       <span class="ghostword" style="top:64px;left:6%">wird repariert</span>
@@ -819,7 +890,7 @@ b,strong{font-weight:700}
   <div class="block--white block rv" style="background:transparent;padding-left:4px;padding-right:4px">
     <h2 class="h2"><b>Десять групп,</b> где Passiv невозможен</h2>
     <span class="eyebrow">Шаг 4: главное</span>
-    <p class="sub">Глаголы переходные. Формально всё сходится. И всё равно нельзя. Листай: каждая карточка это отдельная ловушка.</p>
+    <p class="sub">Многие из этих глаголов даже переходные. Формально всё сходится. И всё равно нельзя. Листай: каждая карточка это отдельная ловушка.</p>
 
     <div class="tabs" id="tabs"></div>
 
@@ -1126,7 +1197,7 @@ b,strong{font-weight:700}
       verbs:["wohnen <em>жить</em>","sein <em>быть</em>","dauern <em>длиться</em>","leben <em>жить</em>","schlafen <em>спать</em>"],
       bad:[["In Berlin wird gut gewohnt.","В Берлине хорошо живётся"],
            ["Ihm wird schlecht geschlafen.","Ему плохо спится"]],
-      ru:"“Живётся”, “спится”, “работается”: русский строит их без запинки. Немецкий не строит вообще."
+      ru:"“Живётся”, “спится”: русский строит их без запинки. Немецкий от состояний пассив не строит."
     },
     {
       group:"Группа A · без активного субъекта",
@@ -1149,7 +1220,7 @@ b,strong{font-weight:700}
     {
       group:"Отдельная группа",
       title:"Дополнение: часть тела",
-      why:"Если объект действия это рука, голова, плечо, носитель языка Passiv не построит. Услышать такое от немца невозможно.",
+      why:"Если объект действия это рука, голова, плечо, носитель языка Passiv не построит. Услышать такое от немца почти невозможно.",
       verbs:["der Kopf <em>голова</em>","die Hand <em>рука</em>","die Schulter <em>плечо</em>"],
       bad:[["Der Kopf wird von Alex geschüttelt.","Голова трясётся Алексом"],
            ["Seine Hand wird auf ihre Schulter gelegt.","Его рука была положена на её плечо"]],
@@ -1687,6 +1758,84 @@ b,strong{font-weight:700}
   function scan(n){ var el=n.nodeType===1?n:n.parentElement; if(!el) return; var c=el.closest(SEL); if(c) fix(c); [].forEach.call(el.querySelectorAll(SEL),fix); }
   scan(document.body);
   new MutationObserver(function(ms){ ms.forEach(function(m){ scan(m.target); }); }).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+<script data-polish>
+(function(){
+  function $(s, r){ return (r || document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function wheel(x){ return '<g class="wh"><circle cx="' + x + '" cy="58" r="13" fill="#22242A"/><circle cx="' + x + '" cy="58" r="6.500" fill="#cfd6e4"/><path d="M' + x + ' 52v12M' + (x - 6) + ' 58h12" stroke="#77819a" stroke-width="2"/></g>'; }
+  function car(plate){ return '<path d="M6 54V41c0-5 4-8 9-9l23-4 17-17c3-3 6-4 10-4h36c5 0 9 2 12 6l13 16 15 3c6 1 9 5 9 10v12z" fill="#2F6BF3"/><path d="M50 27l12-12c1-2 3-2 5-2h12v14zM85 13h15c3 0 5 1 7 3l9 11H85z" fill="#EAF0FE"/><path d="M6 45h144v9H6z" fill="#2457D0"/><path class="lamp" d="M141 35h8c1 2 1 4 1 6h-9z" fill="#9BD53A"/><path d="M6 36h6v6H6z" fill="#E8503A"/><path d="M82 31v18" stroke="#1c46ab" stroke-width="2"/><path d="M88 35h9" stroke="#EAF0FE" stroke-width="2.500" stroke-linecap="round"/>' + (plate ? '<g><rect x="50" y="45" width="38" height="11" rx="2" fill="#fff" stroke="#22242A" stroke-width="1.200"/><text x="69" y="53.600" text-anchor="middle" font-family="monospace" font-size="8" font-weight="700" fill="#22242A">PASSIV</text></g>' : '') + wheel(38) + wheel(122); }
+
+  var gar = $('.garage');
+
+  /* cog with the nails and the hammer */
+  var h = $('[data-step="1"] .h2'), cog;
+  if(h){ cog = document.createElement('img'); cog.className = 'cog'; cog.src = '../media/hammer.webp'; cog.width = cog.height = 440; cog.alt = ''; cog.loading = 'lazy'; cog.decoding = 'async'; cog.setAttribute('aria-hidden', 'true'); h.parentNode.insertBefore(cog, h); }
+
+  /* pegboard */
+  var m1 = $('#marq1'); if(m1) m1.closest('.rv').classList.add('peg');
+
+  /* lift: follows the steps of the machine */
+  var box = $('#machine'), dots = $$('#mdots i'), svg;
+  if(box && dots.length){
+    svg = document.createElement('div');
+    svg.innerHTML = '<svg class="lift" viewBox="0 0 340 214" aria-hidden="true"><rect class="bg" width="340" height="214" rx="14"/><path d="M0 184h340v16a14 14 0 0 1-14 14H14a14 14 0 0 1-14-14z" fill="#c8d0df"/>'
+      + '<g class="goal"><path d="M22 86h186" stroke="#195cf2" stroke-width="2" stroke-dasharray="6 6"/><text x="22" y="22" fill="#195cf2">1. Platz · Nominativ</text></g>'
+      + '<path d="M26 40h9v146h-9zM196 40h9v146h-9z" fill="#77819a"/><path d="M20 180h21v7H20zM190 180h21v7h-21z" fill="#565b68"/>'
+      + '<g class="up"><path d="M22 176h187v7H22z" fill="#9BD53A"/><path d="M24 170h13v18H24zM194 170h13v18h-13z" fill="#4d6e16"/><g transform="translate(38 106)"><g class="car">' + car(false) + '</g></g><g class="ob"><rect x="60" y="188" width="110" height="21" rx="6" fill="#2F6BF3"/><text class="t1" x="115" y="203" text-anchor="middle" fill="#fff">das Auto</text></g></g>'
+      + '<g class="sg s1"><rect x="40" y="146" width="58" height="28" rx="6" fill="#22242A"/><text x="69" y="165" text-anchor="middle" fill="#9BD53A" style="font-size:14px">wird</text></g><g class="sg s2"><rect x="106" y="146" width="98" height="28" rx="6" fill="#22242A"/><text x="155" y="165" text-anchor="middle" fill="#9BD53A" style="font-size:14px">repariert</text></g>'
+      + '<g class="man"><g class="arm"><path d="M262 132l-24-12" stroke="#1c46ab" stroke-width="9" stroke-linecap="round"/><path d="M240 122l-14-9" stroke="#8e98ad" stroke-width="5" stroke-linecap="round"/><path d="M231 105a8 8 0 1 0 1 12" fill="none" stroke="#8e98ad" stroke-width="5"/></g><path d="M257 160h9v24h-11zM271 160h9l2 24h-11z" class="legs" fill="#1c46ab"/><rect x="254" y="120" width="28" height="46" rx="10" fill="#2457D0"/><path d="M260 122v18h16v-18" fill="#9BD53A"/><circle cx="268" cy="106" r="12" fill="#F2C9A5"/><path d="M255 103c0-9 6-14 13-14s13 5 13 14h-32v-3z" fill="#22242A"/><circle cx="263" cy="107" r="1.600" fill="#22242A"/><path d="M254 184h14v5h-16zM271 184h14v5h-14z" fill="#22242A"/><rect x="222" y="58" width="112" height="21" rx="6" fill="#fff"/><text x="278" y="73" text-anchor="middle" fill="#22242A" style="font-size:12px">Der Mechaniker</text></g></svg>';
+    svg = svg.firstChild; box.insertBefore(svg, box.firstChild);
+  }
+  function stage(){ for(var i = 0; i < dots.length; i++) if(dots[i].classList.contains('on')) return i; return 0; }
+
+  function motion(){
+    var G = window.gsap; if(!G) return;
+    if(svg){
+      var up = $('.up', svg), man = $('.man', svg), arm = $('.arm', svg), goal = $('.goal', svg), s1 = $('.s1', svg), s2 = $('.s2', svg), t1 = $('.t1', svg), tag = $('.ob rect', svg), carG = $('.car', svg), lamp = $('.lamp', svg), cur = -1, k = still ? 0 : 1, work, tl;
+      G.set([s1, s2], {y:80, opacity:0}); G.set(goal, {opacity:.35}); G.set(arm, {svgOrigin:'262 132'}); G.set(carG, {transformOrigin:'50% 100%'});
+      if(!still) work = G.timeline({repeat:-1, paused:true}).to(arm, {rotation:-16, duration:.22, ease:'power2.in'}).to(arm, {rotation:8, duration:.3, ease:'power2.out'}).to(carG, {rotation:-.9, duration:.08, yoyo:true, repeat:1}, .2);
+      var go = function(){
+        var n = stage(); if(n === cur) return; var back = n < cur; cur = n; if(tl) tl.kill(); tl = G.timeline();
+        var y = n >= 2 ? -78 : 0;
+        if(work) n < 2 ? work.play() : work.pause();
+        t1.textContent = n >= 2 ? 'Das Auto' : 'das Auto';
+        tl.to(tag, {attr:{fill:n >= 2 ? '#4d6e16' : '#2F6BF3'}, duration:.3*k}, 0)
+          .to(goal, {opacity:n === 1 ? 1 : n >= 2 ? .9 : .35, duration:.3*k}, 0);
+        if(n === 1 && k) tl.fromTo($('.ob', svg), {y:0}, {y:-5, duration:.16, yoyo:true, repeat:3, ease:'power1.inOut'}, 0);
+        if(n >= 2) tl.to(man, {x:130, opacity:0, duration:1*k, ease:'power1.in'}, 0).to(k ? $('.legs', svg) : [], {scaleY:.86, transformOrigin:'50% 100%', duration:.11, yoyo:true, repeat:7}, 0);
+        else tl.to(man, {x:0, opacity:1, duration:.6*k, ease:'power3.out'}, 0);
+        tl.to(up, {y:y, duration:(back ? .5 : 1.25)*k, ease:back ? 'power2.inOut' : 'steps(18)'}, n === 2 && k ? .45 : 0);
+        [s1, s2].forEach(function(e, i){ tl.to(e, {y:n >= 3 ? 0 : 80, opacity:n >= 3 ? 1 : 0, duration:.6*k, ease:n >= 3 ? 'back.out(1.7)' : 'power2.in'}, i*.18*k); });
+        if(n === 4 && k) tl.to(carG, {y:-9, scaleY:1.04, duration:.16, yoyo:true, repeat:1, ease:'power2.out'}, .1).to(lamp, {attr:{fill:'#F7FFDF'}, duration:.12, yoyo:true, repeat:5}, .1);
+        /* the word itself flies down from the active row */
+        if(n === 2 && k){ var a = $('[data-w="auto"]', box), b = $('[data-w="auto2"]', box), A = a.getBoundingClientRect(), B = b.getBoundingClientRect(); G.fromTo(b, {x:A.left - B.left, y:A.top - B.top}, {x:0, y:0, duration:.8, ease:'power3.inOut', clearProps:'transform'}); }
+        if(n === 3 && k){ var c = $('[data-w="rep"]', box).getBoundingClientRect(), e = $('[data-w="rep2"]', box), E = e.getBoundingClientRect(); G.fromTo(e, {x:c.left - E.left, y:c.top - E.top}, {x:0, y:0, duration:.8, ease:'power3.inOut', clearProps:'transform'}); }
+      };
+      new MutationObserver(go).observe($('#mdots'), {attributes:true, attributeFilter:['class'], subtree:true}); go();
+      svg.addEventListener('click', function(){ $('#mnext').click(); });
+      if(work && 'IntersectionObserver' in window) new IntersectionObserver(function(es){ es[0].isIntersecting && cur < 2 ? work.play() : work.pause(); }).observe(svg);
+    }
+    if(still || !window.ScrollTrigger) return;
+    G.registerPlugin(ScrollTrigger); ScrollTrigger.config({ignoreMobileResize:true});
+
+    if(gar && scrollY < 200){
+      var c0 = $('.gcar', gar), w = $$('.wh', gar); G.set(w, {transformOrigin:'50% 50%'});
+      G.timeline().from('.garage > img', {scale:1.14, duration:1.3, ease:'power3.out', clearProps:'scale'}, 0)
+        .from(c0, {x:-innerWidth*.8, duration:1.15, ease:'power3.out'}, 0).from(w, {rotation:-900, duration:1.15, ease:'power3.out'}, 0)
+        .to($('svg', c0), {rotation:2.2, transformOrigin:'80% 90%', duration:.16, ease:'power2.out'}, .82).to($('svg', c0), {rotation:0, duration:.9, ease:'elastic.out(1,.35)'}, .98);
+    }
+    if(gar){
+      G.to('.garage > img', {yPercent:8, ease:'none', scrollTrigger:{trigger:gar, start:'top top', end:'bottom top', scrub:true}});
+      G.to($('.gcar', gar), {xPercent:70, ease:'power1.in', scrollTrigger:{trigger:gar, start:'top top-=30', end:'bottom top', scrub:.4}});
+    }
+    if(cog) G.fromTo(cog, {rotation:-80}, {rotation:80, ease:'none', scrollTrigger:{trigger:cog, start:'top bottom', end:'bottom top', scrub:.6}});
+    var mv = $$('.peg .mv'); if(mv.length) G.from(mv, {rotation:function(i){ return i%2 ? 46 : -46; }, opacity:0, duration:1.5, ease:'elastic.out(1,.32)', stagger:.035, clearProps:'transform,opacity', scrollTrigger:{trigger:'.peg', start:'top 72%', once:true}});
+    $$('.dots li').forEach(function(l, i){ G.from(l, {x:-18, opacity:0, duration:.4, ease:'power3.out', clearProps:'transform,opacity', scrollTrigger:{trigger:l, start:'top 94%', once:true}}); });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', motion); else motion();
 })();
 </script>
 </body>
